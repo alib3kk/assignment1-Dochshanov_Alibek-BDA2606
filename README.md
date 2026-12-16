@@ -1,37 +1,47 @@
-# Assignment 1: Student Management System
+# Assignment 1: Object-Oriented Student Management System
 
 ## Project Overview
 
-This is a Java console program for Assignment 1. It keeps track of students, puts them into a course, and calculates a few basic stats like average GPA, total credits, and how many students are on the honors list.
+This Java console program implements a student management system for Assignment 1. The goal is to store student records, group students inside a course, and calculate summary stats (average GPA, top GPA student, honors count, and total credits).
 
-There are three files in `src/`:
-- `Student.java` - data for one student and methods to update GPA or add credits.
-- `Course.java` - a course with a fixed-size array of students and methods to get the average GPA and the student with the most credits.
-- `Main.java` - creates 5 students, adds them to a course, prints the results, and runs static methods on the student array.
+There are three source files in `src/`:
+- `Student.java` - stores data for one student and checks updates to GPA, credits, and text fields.
+- `Course.java` - holds a fixed-size array of `Student` objects and computes course stats.
+- `Main.java` - creates 5 students, updates their GPAs and credits, adds them to a course, runs static array methods, and tests invalid input handling.
 
-The assignment uses basic Java topics from class (loops, `if` checks, arrays, static methods) together with OOP concepts like `private` fields, constructors, getters/setters, and composition (`Course` holds `Student` objects).
+The program puts together Java basics (data types, `if` checks, `for` loops, arrays, static methods) and OOP concepts (`private` fields, constructors, getters/setters, and composition where `Course` contains `Student` objects).
 
 ## Class Descriptions
 
 ### Student
-`Student` holds five private fields: `name`, `id`, `major`, `gpa`, and `credits`.
+`Student` has five private fields: `String name`, `String id`, `String major`, `double gpa`, and `int credits`.
 
-When a new object is created with `Student(String name, String id, String major)`, the constructor saves those three values and sets `gpa` to `0.0` and `credits` to `0`.
+The constructor `Student(String name, String id, String major)` saves the student's info (using default values if a string is `null` or blank) and sets `gpa = 0.0` and `credits = 0`.
 
-Getters and setters are included for all fields. `updateGPA(double newGPA)` only accepts values from `0.0` to `4.0`, and `addCredits(int c)` ignores `0` or negative numbers. There is also `isHonors()` which checks if `gpa >= 3.5`, and `toString()` to print a student's info in one line.
+All five fields have getters and setters (`getName`/`setName`, `getId`/`setId`, `getMajor`/`setMajor`, `getGpa`/`setGpa`, `getCredits`/`setCredits`), rejecting blank strings and negative credits. Other methods:
+- `addCredits(int c)` - adds positive credit values to `credits` and rejects zero or negative numbers.
+- `updateGPA(double newGPA)` - sets `gpa` only if the value is between `0.0` and `4.0`.
+- `isHonors()` - returns `true` if `gpa >= 3.5`.
+- `toString()` - returns a single-line text summary of the student.
 
 ### Course
-`Course` uses composition because it stores enrolled students inside a `Student[] students` array along with `courseName` and `instructor`.
+`Course` uses composition ("has-a" relationship): it stores enrolled students inside a private `Student[] students` array together with `String courseName` and `String instructor`.
 
-The constructor `Course(String courseName, String instructor, int size)` creates the array with the given size (or size `0` if someone passes a negative number).
-- `addStudent(Student s, int index)` puts a student into the array after checking that the student is not `null` and the index is valid.
-- `courseAverageGPA()` goes through the array, skips empty `null` slots, and returns the average GPA.
-- `highestCreditStudent()` finds and returns the student with the highest credits.
-- `toString()` prints the course name, instructor, how many seats are taken, and the average GPA.
+The constructor `Course(String courseName, String instructor, int size)` sets the course name and instructor (with defaults for blank input) and creates `new Student[size]` (or size `0` if `size < 0`). Methods:
+- `addStudent(Student s, int index)` - inserts a student into the array after checking `s != null` and array bounds.
+- `courseAverageGPA()` - returns the average GPA across non-null students, or `0.0` if nobody is enrolled.
+- `highestCreditStudent()` - returns the enrolled student with the highest credits, or `null` if the course is empty.
+- `toString()` - prints the course name, instructor, `enrolled/capacity` count, and average GPA.
 
-## How to Compile and Run
+### Main
+`Main.java` runs the demo and contains three static methods for processing a `Student[]` array:
+- `getTopStudent(Student[] arr)` - returns the student with the highest GPA.
+- `countHonors(Student[] arr)` - counts students where `isHonors()` is `true`.
+- `totalCredits(Student[] arr)` - returns the sum of credits across all students in the array.
 
-From the root folder of the project, run:
+## Instructions to Compile and Run
+
+From the root folder of the project:
 
 ```bash
 cd src
@@ -41,10 +51,12 @@ java Main
 
 ## Screenshots
 
+Console output showing all 5 students, course summary (5/6 seats taken), static array results, and validation checks:
+
 ![Program output](docs/screenshots/output.png)
 
 ## Reflection
 
-At first it felt a bit weird splitting a small program into three separate classes instead of writing everything inside `Main`. Once I wrote `Course`, it made more sense because I could just call `students[i].getGpa()` and `students[i].getCredits()` without worrying about how `Student` stores them internally.
+Splitting the code into `Student`, `Course`, and `Main` makes it much easier to work with than keeping separate arrays of names, GPAs, and credits in one class. Making fields `private` and putting checks inside `updateGPA`, `addCredits`, and the setters means bad values like a GPA of `4.5` or `-5` credits are stopped inside `Student` before they can break calculations in `Course`.
 
-The main bug I ran into was `NullPointerException` when the `students` array wasn't completely full, so I had to add `!= null` checks in the loops and static methods. Keeping fields `private` and checking values inside `updateGPA` and `addCredits` also turned out to be useful, since invalid numbers like a negative credit count or a GPA over 4.0 get caught in one place.
+The main problem to handle was empty slots in the `Student[]` array. In `Main`, the course size is `6` while only `5` students are added, so index `5` stays `null`. Checking `!= null` inside `courseAverageGPA()`, `highestCreditStudent()`, `toString()`, and the static methods in `Main` prevents a `NullPointerException`, and the index bounds check in `addStudent()` prevents `ArrayIndexOutOfBoundsException` on bad indices.
