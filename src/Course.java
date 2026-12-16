@@ -1,15 +1,26 @@
-import java.util.Locale;
+// Student: Dochshanov Alibek | Group: BDA-2606
 
+// Models a course containing a fixed-size array of Student objects (composition).
 public class Course {
     private String courseName;
     private String instructor;
     private Student[] students;
 
     public Course(String courseName, String instructor, int size) {
-        this.courseName = courseName;
-        this.instructor = instructor;
+        if (courseName != null && !courseName.trim().isEmpty()) {
+            this.courseName = courseName.trim();
+        } else {
+            this.courseName = "Unnamed Course";
+        }
+
+        if (instructor != null && !instructor.trim().isEmpty()) {
+            this.instructor = instructor.trim();
+        } else {
+            this.instructor = "TBA";
+        }
+
         if (size < 0) {
-            System.out.println("Invalid course capacity. Setting size to 0.");
+            System.out.println("Invalid course size: " + size + ". Setting size to 0.");
             this.students = new Student[0];
         } else {
             this.students = new Student[size];
@@ -24,6 +35,7 @@ public class Course {
         return instructor;
     }
 
+    // Inserts a student at the given slot after validating the object and array bounds.
     public void addStudent(Student s, int index) {
         if (s == null) {
             System.out.println("Cannot add null student.");
@@ -36,6 +48,7 @@ public class Course {
         students[index] = s;
     }
 
+    // Calculates average GPA across enrolled (non-null) students only.
     public double courseAverageGPA() {
         double sum = 0.0;
         int count = 0;
@@ -53,6 +66,7 @@ public class Course {
         return sum / count;
     }
 
+    // Returns the student with the most earned credits, or null if the course is empty.
     public Student highestCreditStudent() {
         Student maxStudent = null;
 
@@ -76,8 +90,9 @@ public class Course {
             }
         }
 
-        return String.format(Locale.US,
-                "Course{name='%s', instructor='%s', enrolled=%d/%d, avgGPA=%.2f}",
-                courseName, instructor, enrolled, students.length, courseAverageGPA());
+        double avg = Math.round(courseAverageGPA() * 100.0) / 100.0;
+        return "Course{name='" + courseName + "', instructor='" + instructor
+                + "', enrolled=" + enrolled + "/" + students.length
+                + ", avgGPA=" + avg + "}";
     }
 }

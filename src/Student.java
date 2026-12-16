@@ -1,5 +1,6 @@
-import java.util.Locale;
+// Student: Dochshanov Alibek | Group: BDA-2606
 
+// Represents a single student and keeps GPA and credits within valid bounds.
 public class Student {
     private String name;
     private String id;
@@ -8,9 +9,24 @@ public class Student {
     private int credits;
 
     public Student(String name, String id, String major) {
-        this.name = name;
-        this.id = id;
-        this.major = major;
+        if (name != null && !name.trim().isEmpty()) {
+            this.name = name.trim();
+        } else {
+            this.name = "Unknown";
+        }
+
+        if (id != null && !id.trim().isEmpty()) {
+            this.id = id.trim();
+        } else {
+            this.id = "N/A";
+        }
+
+        if (major != null && !major.trim().isEmpty()) {
+            this.major = major.trim();
+        } else {
+            this.major = "Undeclared";
+        }
+
         this.gpa = 0.0;
         this.credits = 0;
     }
@@ -21,7 +37,9 @@ public class Student {
 
     public void setName(String name) {
         if (name != null && !name.trim().isEmpty()) {
-            this.name = name;
+            this.name = name.trim();
+        } else {
+            System.out.println("Invalid name.");
         }
     }
 
@@ -31,7 +49,9 @@ public class Student {
 
     public void setId(String id) {
         if (id != null && !id.trim().isEmpty()) {
-            this.id = id;
+            this.id = id.trim();
+        } else {
+            System.out.println("Invalid student ID.");
         }
     }
 
@@ -41,7 +61,9 @@ public class Student {
 
     public void setMajor(String major) {
         if (major != null && !major.trim().isEmpty()) {
-            this.major = major;
+            this.major = major.trim();
+        } else {
+            System.out.println("Invalid major.");
         }
     }
 
@@ -65,14 +87,16 @@ public class Student {
         }
     }
 
+    // Only positive credit amounts can be added.
     public void addCredits(int c) {
         if (c > 0) {
             this.credits += c;
         } else {
-            System.out.println("Credits to add must be positive.");
+            System.out.println("Credits to add must be positive: " + c);
         }
     }
 
+    // Standard 4.0 GPA scale check.
     public void updateGPA(double newGPA) {
         if (newGPA >= 0.0 && newGPA <= 4.0) {
             this.gpa = newGPA;
@@ -87,8 +111,7 @@ public class Student {
 
     @Override
     public String toString() {
-        return String.format(Locale.US,
-                "Student{id='%s', name='%s', major='%s', gpa=%.2f, credits=%d}",
-                id, name, major, gpa, credits);
+        return "Student{id='" + id + "', name='" + name + "', major='" + major
+                + "', gpa=" + gpa + ", credits=" + credits + "}";
     }
 }

@@ -37,3 +37,14 @@ From the root folder of the project, run:
 cd src
 javac *.java
 java Main
+```
+
+## Screenshots
+
+![Program output](docs/screenshots/output.png)
+
+## Reflection
+
+At first it felt a bit weird splitting a small program into three separate classes instead of writing everything inside `Main`. Once I wrote `Course`, it made more sense because I could just call `students[i].getGpa()` and `students[i].getCredits()` without worrying about how `Student` stores them internally.
+
+The main bug I ran into was `NullPointerException` when the `students` array wasn't completely full, so I had to add `!= null` checks in the loops and static methods. Keeping fields `private` and checking values inside `updateGPA` and `addCredits` also turned out to be useful, since invalid numbers like a negative credit count or a GPA over 4.0 get caught in one place.
