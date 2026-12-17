@@ -1,7 +1,7 @@
 # Assignment 1: Object-Oriented Student Management System
 
 ## Project Overview
-
+:)
 This Java console program implements a student management system for Assignment 1. The goal is to store student records, group students inside a course, and calculate summary stats (average GPA, top GPA student, honors count, and total credits).
 
 There are three source files in `src/`:
